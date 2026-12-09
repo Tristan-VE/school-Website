@@ -226,9 +226,10 @@
 
 
   /* schema en foto naast elkaar, alle foto's even groot */
-  body[data-pagina="ldr"] .pair { align-items: center; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; }
+  body[data-pagina="ldr"] .pair { align-items: center; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 640px; margin-inline: auto; }
+  body[data-pagina="ldr"] .pair .zoom { aspect-ratio: 4 / 3; }
+  body[data-pagina="ldr"] .pair .zoom img { height: 100%; object-fit: contain; }
   @media (max-width: 600px) { body[data-pagina="ldr"] .pair { grid-template-columns: 1fr 1fr; gap: 12px; } }
-  body[data-pagina="ldr"] .pair .zoom img[src$="-gelijk.jpg"] { aspect-ratio: 3 / 4; object-fit: cover; }
 
   @media (prefers-contrast: more) {
     :root { --muted: #2a1c1d; --line: #8a6f72; }

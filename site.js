@@ -80,11 +80,13 @@
   if (!blokken.length) { raster.hidden = true; return; }
 
   function plaatjes(item) {
-    if (item.afbeeldingen) return item.afbeeldingen;
-    if (item.afbeelding) {
-      return [{ bestand: item.afbeelding, alt: item.alt, breedte: item.breedte, hoogte: item.hoogte }];
+    var lijst = item.afbeeldingen ? item.afbeeldingen.slice() : item.afbeelding
+      ? [{ bestand: item.afbeelding, alt: item.alt, breedte: item.breedte, hoogte: item.hoogte }]
+      : [];
+    if (pagina === 'ldr' && item.foto) {
+      lijst.push({ bestand: item.foto, alt: item.fotoAlt, isFoto: true });
     }
-    return [];
+    return lijst;
   }
 
   blokken.forEach(function (item, i) {
@@ -117,7 +119,7 @@
         knop.classList.add('leeg');
         knop.appendChild(el('span', '', '3D'));
       }
-      knop.addEventListener('click', function () { openVenster(i, '', pj); });
+      knop.addEventListener('click', function () { openVenster(i, p && p.isFoto ? 'foto' : '', pj); });
       houder.appendChild(knop);
     });
 
@@ -130,10 +132,10 @@
       cap.appendChild(ul);
     }
     fig.appendChild(cap);
-    if (item.code || item.foto) {
+    if (item.code || (item.foto && pagina !== 'ldr')) {
       var cd = el('div', 'code');
       var rij = el('div', 'knoprij');
-      if (item.foto) {
+      if (item.foto && pagina !== 'ldr') {
         var fk = el('button', 'codeknop', T.fotoKnop || 'Foto bekijken');
         fk.type = 'button';
         fk.setAttribute('aria-label', (T.fotoBij || 'Foto bij ') + item.titel);

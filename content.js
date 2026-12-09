@@ -20,6 +20,9 @@
      model        (alleen Inventor) een 3D-bestand, bijvoorbeeld
                   "modellen/mijn-model.stl". Dan kun je het draaien.
      afbeeldingen (optioneel) twee plaatjes naast elkaar, zie de doos
+     foto (optioneel, LDR) verschijnt naast het schema en is aanklikbaar
+                           om te vergroten
+     fotoAlt (optioneel) alt-tekst; fototekst beschrijving in het vergrotingsvenster
      breed        (optioneel) zet op true om het blokje over de hele breedte te tonen
    ===================================================================== */
 
@@ -112,7 +115,7 @@ window.SITE = {
         titel: "Les 3: Potmeters toevoegen, het autootje",
         tekst: "De schakeling van Les 2 met twee potmeters erbij.",
         onderdelen: [
-          "Twee potmeters. Een potmeter is een weerstand die je kunt verdraaien."
+          "Twee potmeters. Een potmeter is een weerstand die je kunt draaien."
         ],
         afbeelding: "images/ldr-les3-potmeters.png", breedte: 1368, hoogte: 566,
         alt: "Tinkercad: de schakeling van Les 2 met twee potmeters erbij.",
@@ -122,7 +125,7 @@ window.SITE = {
       },
       {
         titel: "Les 4: Servo motoren aansluiten",
-        tekst: "Het schema van Les 3 met twee servo motoren erbij, een boven en een onder de schakeling.",
+        tekst: "Twee servo motoren erbij, een boven en onder om de auto te laten rijden.",
         onderdelen: [
           "Elke motor hangt aan een eigen transistor, want een pin van de ATtiny kan niet genoeg stroom voor een servo motor leveren.",
           "De rode draden brengen de spanning naar de motoren."
@@ -135,12 +138,22 @@ window.SITE = {
       },
       {
         titel: "Les 5: Leds toevoegen",
-        tekst: "Het schema van Les 4 met twee leds en twee weerstanden erbij, aangesloten op de potmeters.",
+        tekst: "Twee leds en twee weerstanden erbij, aangesloten op de potmeters.",
         onderdelen: [
           "Elke led heeft een eigen weerstand die de stroom beperkt, zodat de led niet uitbrandt."
         ],
-        afbeelding: "images/ldr-les5-leds.png", breedte: 1292, hoogte: 766,
-        alt: "Tinkercad: dezelfde schakeling als Les 4, met rechts twee rode leds met elk een weerstand, verbonden met de twee potmeters."
+        afbeeldingen: [
+          {
+            bestand: "images/ldr-autootje-tinkercad.png",
+            alt: "Tinkercad-schema van het LDR-autootje met lichtsensoren, potmeters, motoren en leds.",
+            breedte: 1226, hoogte: 768
+          },
+          {
+            bestand: "images/foto-ldr-autootje-eindresultaat.jpeg",
+            alt: "Foto van het gebouwde LDR-autootje met de printplaat, potmeters, lichtsensoren en motoren.",
+            breedte: 770, hoogte: 768
+          }
+        ]
       }
     ]   /* Een blokje toevoegen werkt hier hetzelfde als bij Tinkercad */
   },
