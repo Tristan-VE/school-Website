@@ -138,7 +138,7 @@ window.SITE = {
       },
       {
         titel: "Les 5: Leds toevoegen",
-        tekst: "Twee leds en twee weerstanden erbij, aangesloten op de potmeters.",
+        tekst: "De twee LDR's meten het licht aan beide kanten. De ATtiny vergelijkt de metingen en stuurt daarmee de motoren aan, zodat het autootje naar het licht kan rijden. Ook zitten er twee leds met weerstanden op de schakeling.",
         onderdelen: [
           "Elke led heeft een eigen weerstand die de stroom beperkt, zodat de led niet uitbrandt."
         ],
