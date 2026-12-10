@@ -19,7 +19,7 @@
      codetekst    (optioneel) wat de code doet, onder het codeplaatje
      model        (alleen Inventor) een 3D-bestand, bijvoorbeeld
                   "modellen/mijn-model.stl". Dan kun je het draaien.
-     afbeeldingen (optioneel) twee plaatjes naast elkaar, zie de doos
+     afbeeldingen (optioneel) meerdere plaatjes bij een les
      video (optioneel) een videobestand, bijvoorbeeld "videos/film.mp4"
      foto (optioneel, LDR) verschijnt naast het schema en is aanklikbaar
                            om te vergroten
@@ -72,7 +72,7 @@ window.SITE = {
     fotoAlt: "Foto van Tristan",
     kaartKop: "Wat je hier kunt vinden",
     kaarten: [
-      { titel: "Tinkercad",    tekst: "Schakelingen met een ATtiny, leds, sensoren, een motor en meer.", link: "tinkercad.html" },
+      { titel: "Tinkercad",    tekst: "elektrisch schema's met een ATtiny, leds, sensoren, een motor en meer.", link: "tinkercad.html" },
       { titel: "Inventor",     tekst: "3D-tekeningen die je zelf kunt draaien.",                         link: "inventor.html" },
       { titel: "LDR-autootje", tekst: "Mijn autootje met een lichtsensor.",                              link: "ldr-autootje.html" }
     ],
@@ -114,12 +114,12 @@ window.SITE = {
       },
       {
         titel: "Les 3: Potmeters toevoegen, het autootje",
-        tekst: "De schakeling van Les 2 met twee potmeters erbij.",
+        tekst: "Het elektrisch schema van Les 2 met twee potmeters erbij.",
         onderdelen: [
           "Twee potmeters. Een potmeter is een weerstand die je kunt draaien."
         ],
         afbeelding: "images/ldr-les3-potmeters.png", breedte: 1368, hoogte: 566,
-        alt: "Tinkercad: de schakeling van Les 2 met twee potmeters erbij.",
+        alt: "Tinkercad: Het elektrisch schema van Les 2 met twee potmeters erbij.",
         foto: "images/foto-ldr-potmeters.jpg",
         fotoAlt: "Een gaatjesprint met een 9V-batterijaansluiting, een chipvoet, twee blauwe potmeters en een paar draden, zonder motoren.",
         fototekst: "De print van Les 3: de batterijaansluiting, de chipvoet en twee blauwe potmeters, nog zonder motoren."
@@ -132,13 +132,33 @@ window.SITE = {
           "De rode draden brengen de spanning naar de motoren."
         ],
         afbeelding: "images/ldr-les4-motoren.png", breedte: 1492, hoogte: 994,
-        alt: "Tinkercad: een 9V-batterij op een breadboard met een 5V-regelaar, een ATtiny, twee NPN-transistors en twee potmeters, met een motor boven en een motor onder de schakeling.",
+        alt: "Tinkercad: een 9V-batterij op een breadboard met een 5V-regelaar, een ATtiny, twee NPN-transistors en twee potmeters, met een motor boven en een motor onder Het elektrisch schema.",
         foto: "images/foto-ldr-autootje-gelijk.jpg",
         fotoAlt: "Een gaatjesprint met twee blauwe potmeters, een chipvoet en aan beide kanten een blauwe motor.",
         fototekst: "Mijn autootje: de print met twee potmeters en een blauwe motor aan elke kant."
       },
       {
-        titel: "Les 5: Eindresultaat en werking",
+        titel: "Les 5: de complete auto",
+        tekst: "Op dit schema zie je het complete elektrisch schema van het LDR-autootje. De LDR's meten het licht aan de voorkant. De ATtiny vergelijkt de metingen en stuurt via de transistoren de twee motoren aan.",
+        onderdelen: [
+          "Elke LDR geeft een andere meetwaarde bij een andere hoeveelheid licht.",
+          "De potmeters zijn instelbare weerstanden in het autootje."
+        ],
+        afbeeldingen: [
+          {
+            bestand: "images/ldr-les5-complete-schema.png",
+            alt: "Compleet schema van het LDR-autootje met twee lichtsensoren, potmeters, ATtiny, transistoren, motoren en leds.",
+            breedte: 1078, hoogte: 628
+          },
+          {
+            bestand: "images/foto-ldr-les6-print-detail.jpeg",
+            alt: "Detail van de printplaat met de ATtiny, twee potmeters, lichtsensoren, leds en weerstanden.",
+            breedte: 768, hoogte: 1365
+          }
+        ]
+      },
+      {
+        titel: "Les 6: Eindresultaat en werking",
         tekst: "Dit is het eindresultaat van mijn LDR-autootje. De twee LDR's meten hoeveel licht er aan beide kanten valt. De ATtiny vergelijkt de metingen en stuurt via de transistoren de motoren aan, zodat het autootje naar het licht rijdt.",
         onderdelen: [
           "Elke LDR meet het licht aan een kant van het autootje.",

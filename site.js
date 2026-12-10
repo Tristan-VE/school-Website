@@ -93,12 +93,27 @@
     var fig = el('figure');
     fig.id = 'blok-' + (i + 1);
     var lijst = plaatjes(item);
-    var houder = fig;
+    var media = null;
+    if (item.video) {
+      media = el('div', 'ldr-resultaat');
+      fig.className = 'wide';
+      var video = el('video', 'lesvideo');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.src = item.video.bestand;
+      if (item.video.poster) video.poster = item.video.poster;
+      video.setAttribute('aria-label', item.video.alt || item.titel);
+      video.textContent = 'Je browser ondersteunt geen videoweergave.';
+      media.appendChild(video);
+      fig.appendChild(media);
+    }
+    var houder = media || fig;
     if (item.breed) fig.className = 'wide';
     if (lijst.length > 1) {
       fig.className = 'wide';
       houder = el('div', 'pair');
-      fig.appendChild(houder);
+      (media || fig).appendChild(houder);
     }
     if (!lijst.length) lijst = [null];
 
@@ -122,18 +137,6 @@
       knop.addEventListener('click', function () { openVenster(i, p && p.isFoto ? 'foto' : '', pj); });
       houder.appendChild(knop);
     });
-
-    if (item.video) {
-      var video = el('video', 'lesvideo');
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = 'metadata';
-      video.src = item.video.bestand;
-      if (item.video.poster) video.poster = item.video.poster;
-      video.setAttribute('aria-label', item.video.alt || item.titel);
-      video.textContent = 'Je browser ondersteunt geen videoweergave.';
-      fig.appendChild(video);
-    }
 
     var cap = el('figcaption');
     cap.appendChild(el('h2', '', item.titel));
