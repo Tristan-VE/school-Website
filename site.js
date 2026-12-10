@@ -123,6 +123,18 @@
       houder.appendChild(knop);
     });
 
+    if (item.video) {
+      var video = el('video', 'lesvideo');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.src = item.video.bestand;
+      if (item.video.poster) video.poster = item.video.poster;
+      video.setAttribute('aria-label', item.video.alt || item.titel);
+      video.textContent = 'Je browser ondersteunt geen videoweergave.';
+      fig.appendChild(video);
+    }
+
     var cap = el('figcaption');
     cap.appendChild(el('h2', '', item.titel));
     if (item.tekst) cap.appendChild(el('p', '', item.tekst));

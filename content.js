@@ -20,6 +20,7 @@
      model        (alleen Inventor) een 3D-bestand, bijvoorbeeld
                   "modellen/mijn-model.stl". Dan kun je het draaien.
      afbeeldingen (optioneel) twee plaatjes naast elkaar, zie de doos
+     video (optioneel) een videobestand, bijvoorbeeld "videos/film.mp4"
      foto (optioneel, LDR) verschijnt naast het schema en is aanklikbaar
                            om te vergroten
      fotoAlt (optioneel) alt-tekst; fototekst beschrijving in het vergrotingsvenster
@@ -137,23 +138,30 @@ window.SITE = {
         fototekst: "Mijn autootje: de print met twee potmeters en een blauwe motor aan elke kant."
       },
       {
-        titel: "Les 5: Leds toevoegen",
-        tekst: "De twee LDR's meten het licht aan beide kanten. De ATtiny vergelijkt de metingen en stuurt daarmee de motoren aan, zodat het autootje naar het licht kan rijden. Ook zitten er twee leds met weerstanden op de schakeling.",
+        titel: "Les 5: Eindresultaat en werking",
+        tekst: "Dit is het eindresultaat van mijn LDR-autootje. De twee LDR's meten hoeveel licht er aan beide kanten valt. De ATtiny vergelijkt de metingen en stuurt via de transistoren de motoren aan, zodat het autootje naar het licht rijdt.",
         onderdelen: [
+          "Elke LDR meet het licht aan een kant van het autootje.",
+          "De transistoren schakelen de motoren, omdat de ATtiny ze niet rechtstreeks kan aandrijven.",
           "Elke led heeft een eigen weerstand die de stroom beperkt, zodat de led niet uitbrandt."
         ],
         afbeeldingen: [
           {
-            bestand: "images/ldr-autootje-tinkercad.png",
-            alt: "Tinkercad-schema van het LDR-autootje met lichtsensoren, potmeters, motoren en leds.",
-            breedte: 1226, hoogte: 768
+            bestand: "images/foto-ldr-autootje-eindresultaat-voor.jpeg",
+            alt: "Vooraanzicht van het LDR-autootje met 9V-batterij, twee blauwe wielen, lichtsensoren en brandende leds.",
+            breedte: 768, hoogte: 1365
           },
           {
-            bestand: "images/foto-ldr-autootje-eindresultaat.jpeg",
-            alt: "Foto van het gebouwde LDR-autootje met de printplaat, potmeters, lichtsensoren en motoren.",
-            breedte: 770, hoogte: 768
+            bestand: "images/foto-ldr-autootje-eindresultaat-schuin.jpeg",
+            alt: "Schuin aanzicht van het gebouwde LDR-autootje met printplaat, batterij, wielen en leds.",
+            breedte: 768, hoogte: 1365
           }
-        ]
+        ],
+        video: {
+          bestand: "videos/ldr-autootje-in-werking.mp4",
+          poster: "images/foto-ldr-autootje-eindresultaat-voor.jpeg",
+          alt: "Video van het LDR-autootje in werking."
+        }
       }
     ]   /* Een blokje toevoegen werkt hier hetzelfde als bij Tinkercad */
   },

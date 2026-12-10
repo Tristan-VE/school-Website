@@ -23,6 +23,7 @@ Een nieuw 3D-model toevoegen (Inventor)
 
 Mappen
   images/    plaatjes
+  videos/    videofilmpjes (.mp4)
   modellen/  3D-bestanden (.stl)
   lib/       de 3D-bibliotheek (three.js), niet aanpassen
 
